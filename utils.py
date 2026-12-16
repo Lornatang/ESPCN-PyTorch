@@ -52,7 +52,7 @@ def load_state_dict(
         # Load the optimizer model
         optimizer.load_state_dict(checkpoint["optimizer"])
 
-        if scheduler is not None:
+        if scheduler is not None and checkpoint.get("scheduler") is not None:
             # Load the scheduler model
             scheduler.load_state_dict(checkpoint["scheduler"])
 

@@ -61,10 +61,11 @@ def main():
 
     print("Check whether the pretrained model is restored...")
     if config.resume_model_weights_path:
-        espcn_model, _, start_epoch, best_psnr, best_ssim, optimizer, _ = load_state_dict(
+        espcn_model, _, start_epoch, best_psnr, best_ssim, optimizer, scheduler = load_state_dict(
             espcn_model,
             config.resume_model_weights_path,
             optimizer=optimizer,
+            scheduler=scheduler,
             load_mode="resume")
         print("Loaded pretrained model weights.")
     else:
@@ -119,7 +120,8 @@ def main():
                          "best_psnr": best_psnr,
                          "best_ssim": best_ssim,
                          "state_dict": espcn_model.state_dict(),
-                         "optimizer": optimizer.state_dict()},
+                         "optimizer": optimizer.state_dict(),
+                         "scheduler": scheduler.state_dict()},
                         f"g_epoch_{epoch + 1}.pth.tar",
                         samples_dir,
                         results_dir,
